@@ -17,7 +17,6 @@ const PetCard = ({ details }) => {
                 <h4 className="card-title text-2xl text-gray-800 h-16 leading-tight">
                     {details.serviceName}
                 </h4>
-
                 
 
                 <div className="flex justify-between items-center text-gray-600 mb-3 border-t pt-3 border-gray-100">

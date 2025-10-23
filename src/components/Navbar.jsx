@@ -12,7 +12,7 @@ const Navbar = () => {
     );
 
     return (
-        <nav className="w-11/12 mx-auto bg-base-100 shadow-sm flex flex-col sm:flex-row items-center justify-between py-3 px-1 gap-3">
+        <nav className="w-11/12 mx-auto bg-gray-100 shadow-sm flex flex-col sm:flex-row items-center justify-between py-3 px-5 gap-3">
             <div className="flex w-full sm:w-auto items-center justify-between">
                 <Link
                     to="/"

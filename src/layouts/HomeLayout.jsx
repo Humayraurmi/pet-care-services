@@ -5,7 +5,7 @@ import Footer from '../components/footer';
 
 const HomeLayout = () => {
     return (
-        <div>
+        <div className="flex flex-col min-h-screen">
             <header>
                 <nav className='w-full'>
                     <Navbar></Navbar>
