@@ -3,11 +3,9 @@ import { FaDollarSign, FaStar, FaMapMarkerAlt, FaCalendarAlt } from 'react-icons
 import toast from 'react-hot-toast'; 
 
 const PetDetailsCard = ({ services }) => {
-    // ফর্মের স্টেট
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
 
-    // ডেটা লোড না হওয়া পর্যন্ত বা ত্রুটির জন্য সুরক্ষা
     if (!services || Object.keys(services).length === 0) {
         return (
             <div className="text-center py-20">
@@ -17,9 +15,7 @@ const PetDetailsCard = ({ services }) => {
         );
     }
     
-    // JSON ডেটা Destructuring
     const { 
-        serviceId, 
         serviceName, 
         price, 
         description, 
@@ -31,27 +27,20 @@ const PetDetailsCard = ({ services }) => {
     } = services;
 
 
-    // --- Form Submission Handler ---
     const handleBookService = (e) => {
         e.preventDefault();
 
-        // 1. Validation (ঐচ্ছিক)
         if (!name || !email) {
             toast.error("Please fill out both Name and Email fields.");
             return;
         }
-
-        // 2. Success Toast
         toast.success(`Booking confirmed for ${serviceName}! We'll contact you at ${email}.`);
         
-        // 3. Clear Form
         setName('');
         setEmail('');
 
-        // Note: এখানে কোনো Backend Call দরকার নেই (Prompt অনুযায়ী)
     };
 
-    // Rating Star Array
     const renderStars = (count) => {
         const stars = [];
         for (let i = 0; i < 5; i++) {
@@ -70,7 +59,6 @@ const PetDetailsCard = ({ services }) => {
         <div className="my-12">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                {/* --- A. Service Details (2/3 width) --- */}
                 <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
                     <figure className="mb-6 rounded-xl overflow-hidden">
                         <img 
@@ -106,10 +94,8 @@ const PetDetailsCard = ({ services }) => {
                     </div>
                 </div>
 
-                {/* --- B. Booking Form & Price (1/3 width) --- */}
                 <div className="lg:col-span-1 space-y-8">
                     
-                    {/* Price Card */}
                     <div className="bg-[#FFF8DC] p-8 rounded-2xl shadow-xl border-4 border-[#A3C1AD] text-center">
                         <p className="text-xl font-semibold text-gray-600 mb-2">Service Price</p>
                         <div className="flex items-center justify-center text-5xl font-extrabold text-[#B87373]">
@@ -121,13 +107,11 @@ const PetDetailsCard = ({ services }) => {
                         </div>
                     </div>
 
-                    {/* Book Service Form */}
                     <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-200">
                         <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">Book Your Service</h3>
                         
                         <form onSubmit={handleBookService} className="space-y-4">
                             
-                            {/* Name Field */}
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text font-semibold">Your Name</span>
@@ -142,7 +126,6 @@ const PetDetailsCard = ({ services }) => {
                                 />
                             </div>
 
-                            {/* Email Field */}
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text font-semibold">Your Email</span>
@@ -157,7 +140,6 @@ const PetDetailsCard = ({ services }) => {
                                 />
                             </div>
 
-                            {/* Book Now Button */}
                             <div className="form-control pt-4">
                                 <button type="submit" className="btn bg-[#B87373] hover:bg-[#a36565] text-white text-lg font-bold border-0 shadow-lg">
                                     Book Now

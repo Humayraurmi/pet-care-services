@@ -6,6 +6,7 @@ import Login from "../pages/Login";
 import AuthLayout from "../layouts/AuthLayout";
 import SignUp from "../pages/SignUp";
 import ServiceDetails from "../pages/ServiceDetails";
+import PrivateRoute from "../provider/PrivateRoute";
 
 const router = createBrowserRouter(
     [
@@ -40,7 +41,9 @@ const router = createBrowserRouter(
         },
         {
             path: '/service/:serviceId',
-            element: <ServiceDetails></ServiceDetails>,
+            element: <PrivateRoute>
+                <ServiceDetails></ServiceDetails>
+            </PrivateRoute>,
             loader: () => fetch("/petDetails.json"),
         },
         {
