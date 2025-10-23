@@ -1,8 +1,18 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import userIcon from '../assets/user.png'
+import { AuthContext } from '../provider/AuthProvider';
 
 const Navbar = () => {
+    const { user, logOut } = use(AuthContext);
+    const handleLogout = () => {
+        console.log('user trying to logout');
+        logOut().then(() => {
+            alert("You Logged Out Successfully")
+        }).catch((error) => {
+            console.log(error);
+        });
+    }
     const links = (
         <>
             <li><NavLink to='/'>Home</NavLink></li>
@@ -42,7 +52,8 @@ const Navbar = () => {
             </div>
             <div className="flex items-center gap-2 justify-end w-full sm:w-auto">
                 <img src={userIcon} alt="User" className="w-8 h-8 rounded-full border border-gray-300" />
-                <a className="btn btn-primary px-6 text-white">Login</a>
+                {user ? <button onClick={handleLogout} className="btn btn-primary px-6 text-white">LogOut</button> : <Link to='/auth/login' className="btn btn-primary px-6 text-white">Login</Link>}
+
             </div>
         </nav>
     );

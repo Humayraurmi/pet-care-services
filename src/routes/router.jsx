@@ -2,6 +2,10 @@ import { createBrowserRouter } from "react-router";
 import HomeLayout from "../layouts/HomeLayout";
 import Home from "../pages/Home";
 import Services from "../pages/Services";
+import Login from "../pages/Login";
+import AuthLayout from "../layouts/AuthLayout";
+import SignUp from "../pages/SignUp";
+import ServiceDetails from "../pages/ServiceDetails";
 
 const router = createBrowserRouter(
     [
@@ -22,11 +26,22 @@ const router = createBrowserRouter(
         },
         {
             path: '/auth',
-            element: <h2>Authentication Layout</h2>
+            element: <AuthLayout></AuthLayout>,
+            children: [
+                {
+                    path: '/auth/login',
+                    element: <Login></Login>
+                },
+                {
+                    path: '/auth/signup',
+                    element: <SignUp></SignUp>
+                },
+            ]
         },
         {
-            path: '/news',
-            element: <h2>News Layout</h2>
+            path: '/service/:serviceId',
+            element: <ServiceDetails></ServiceDetails>,
+            loader: () => fetch("/petDetails.json"),
         },
         {
             path: '/*',

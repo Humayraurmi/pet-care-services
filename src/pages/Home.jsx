@@ -1,39 +1,57 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
-import { FaLightbulb, FaUserMd } from 'react-icons/fa';
+import { FaLightbulb, FaUserMd, FaQuoteLeft, FaStar } from 'react-icons/fa';
 import PetCard from '../components/petcard';
 
-import { Swiper, SwiperSlide } from 'swiper/react'; 
-import { Autoplay, Pagination, Navigation } from 'swiper/modules'; 
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
-// ✅ Swiper CSS (যদি আপনার অ্যাপের main CSS এ না থাকে)
+
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-// ----------------------------------------------------------------
-// --- A. Swiper Slider Data ---
-// ----------------------------------------------------------------
+
 
 const NEW_BG_IMAGE = "https://www.statefarm.com/content/dam/sf-library/en-us/secure/legacy/simple-insights/pet-winter-safety-tips.jpg";
 const New = "https://vet.uga.edu/wp-content/uploads/2025/01/AdobeStock_314342216-scaled.jpeg";
 const NEW2 = "https://www.metlifepetinsurance.com/content/dam/metlifecom/us/metlifepetinsurance/images/winter-weather-pet-care-tips-metlife-pet-insurance-min.webp"
 const heroSlides = [
-    { 
-        id: 1, 
-        text: "Keep Your Furry Friends Warm This Winter!", 
-        image: NEW_BG_IMAGE 
+    {
+        id: 1,
+        text: "Keep Your Furry Friends Warm This Winter!",
+        image: NEW_BG_IMAGE
     },
-    { 
-        id: 2, 
-        text: "Paw Safety First: Specialized Paw Balms for Ice & Salt.", 
-        image: New 
+    {
+        id: 2,
+        text: "Paw Safety First: Specialized Paw Balms for Ice & Salt.",
+        image: New
     },
-    { 
-        id: 3, 
-        text: "Snuggle Season: Boarding with Climate Control.", 
-        image: NEW2 
+    {
+        id: 3,
+        text: "Snuggle Season: Boarding with Climate Control.",
+        image: NEW2
     }
+];
+
+const testimonials = [
+    {
+        id: 1,
+        quote: "WarmPaws' Paw Balm saved my Beagle, Max, from cracked paws this freezing season. He's much happier on his morning walks!",
+        petName: "Max the Beagle",
+        owner: "Rina Ahmed",
+        rating: 5,
+        image: "https://t4.ftcdn.net/jpg/03/83/25/83/360_F_383258331_D8imaEMl8Q3lf7EKU2Pi78Cn0R7KkW9o.jpg"
+    },
+    {
+        id: 2,
+        quote: "The winter check-up service was thorough. My cat, Luna, is usually sluggish in cold weather, but she's full of energy this year thanks to their advice!",
+        petName: "Luna the Cat",
+        owner: "Amit Sen",
+        rating: 5,
+        image: "https://thumbs.dreamstime.com/b/portrait-handsome-smiling-young-man-folded-arms-smiling-joyful-cheerful-men-crossed-hands-isolated-studio-shot-172869765.jpg" // ✅ আপনার প্রথম নতুন ছবি
+
+    },
 ];
 
 const Home = () => {
@@ -49,7 +67,7 @@ const Home = () => {
     return (
         <div className='my- w-11/12 mx-auto'>
 
-            <section className=" py-16 mb-16"> 
+            <section className=" py-16 mb-16">
                 <div className="container mx-auto px-4">
                     <Swiper
                         modules={[Autoplay, Pagination, Navigation]}
@@ -65,7 +83,7 @@ const Home = () => {
                             <SwiperSlide key={slide.id}>
                                 <div
                                     className="h-full w-full bg-cover bg-center flex items-center justify-start p-10 relative"
-                                    style={{ backgroundImage: `url(${slide.image})` }} 
+                                    style={{ backgroundImage: `url(${slide.image})` }}
                                 >
                                     <div className="absolute inset-0 bg-opacity-30"></div>
                                     <div className="relative text-amber-300 md:text-black max-w-lg p-8 bg-opacity-60 rounded-lg shadow-lg">
@@ -137,6 +155,44 @@ const Home = () => {
                 </div>
             </section>
 
+            <section className="bg-[#A3C1AD] py-16 my-10">
+                <div className="container mx-auto px-4">
+                    <h3 className="text-3xl font-extrabold text-center text-white mb-12">
+                        Happy Paws: Success Stories from Our Clients 🐾
+                    </h3>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        {testimonials.map(t => (
+                            <div key={t.id} className="bg-white p-8 rounded-2xl shadow-2xl relative">
+                                <FaQuoteLeft className="text-[#B87373] text-4xl absolute top-0 left-0 -mt-5 -ml-5 opacity-70" />
+
+                                <p className="text-xl italic text-gray-700 mb-6 leading-relaxed">"{t.quote}"</p>
+
+                                <div className="flex items-center space-x-4 border-t pt-4 mt-4">
+                                    <img
+                                        src={t.image} // ✅ এইখানে নতুন ইমেজগুলো ব্যবহার হবে
+                                        alt={t.owner}
+                                        className="w-16 h-16 rounded-full object-cover border-2 border-[#A3C1AD]"
+                                    />
+                                    <div>
+                                        <p className="text-lg font-bold text-gray-800">{t.owner}</p>
+                                        <p className="text-sm text-[#B87373] font-medium">{t.petName} owner</p>
+                                        <div className="flex text-amber-500 mt-1">
+                                            {[...Array(t.rating)].map((_, i) => <FaStar key={i} className="w-4 h-4" />)}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="text-center mt-12">
+                        <Link to="/testimonials" className="btn btn-lg bg-[#B87373] hover:bg-[#a36565] text-white border-0 text-xl px-10 py-3 rounded-full shadow-lg transform hover:scale-105 transition-transform duration-300">
+                            Read More Success Stories
+                        </Link>
+                    </div>
+                </div>
+            </section>
 
             <section className="mb-5 mx-auto px-20 py-10 bg-gray-200">
                 <h3 className="text-2xl font-bold text-center text-gray-800 mb-8">
