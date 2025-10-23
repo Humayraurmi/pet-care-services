@@ -1,9 +1,12 @@
-import React, { use, useState } from 'react'; 
-import { Link, useLocation, useNavigate } from 'react-router'; 
+import React, { use, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import toast from 'react-hot-toast';
 
+import { updateProfile } from 'firebase/auth';
+
 const SignUp = () => {
+
     const { createUser, setUser } = use(AuthContext);
 
     const location = useLocation();
@@ -25,7 +28,7 @@ const SignUp = () => {
         }
 
         setError(errorMessage);
-        return errorMessage === ''; 
+        return errorMessage === '';
     };
 
 
@@ -35,18 +38,28 @@ const SignUp = () => {
         const name = form.name.value;
         const photo = form.photo.value;
         const email = form.email.value;
-        // const password = form.password.value;
 
         if (!validatePassword(password)) {
             return;
         }
+
         createUser(email, password)
             .then((result) => {
                 const user = result.user;
-                setUser(user);
+                updateProfile(user, {
+                    displayName: name,
+                    photoURL: photo
+                })
+                    .then(() => {
+                        const updatedUser = { ...user, displayName: name, photoURL: photo };
+                        setUser(updatedUser);
 
-                toast.success('Registration successful! Welcome to WarmPaws.');
-                navigate(location.state ? location.state : '/');
+                        toast.success('Registration successful! Welcome to WarmPaws.');
+                        navigate(location.state ? location.state : '/');
+                    })
+                    .catch(profileError => {
+                        toast.error(`Profile update failed: ${profileError.message}`);
+                    });
 
             })
             .catch((authError) => {
@@ -75,7 +88,7 @@ const SignUp = () => {
                         <input
                             name='password'
                             type="password"
-                            className={`input input-bordered w-full ${error ? 'input-error' : ''}`} 
+                            className={`input input-bordered w-full ${error ? 'input-error' : ''}`}
                             placeholder="Password"
                             required
                             value={password}

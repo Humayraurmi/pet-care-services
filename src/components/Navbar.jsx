@@ -2,15 +2,17 @@ import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import userIcon from '../assets/user.png'
 import { AuthContext } from '../provider/AuthProvider';
+import toast from 'react-hot-toast';
 
 const Navbar = () => {
     const { user, logOut } = use(AuthContext);
     const handleLogout = () => {
         console.log('user trying to logout');
         logOut().then(() => {
-            alert("You Logged Out Successfully")
+            toast.success("You Logged Out Successfully")
         }).catch((error) => {
             console.log(error);
+            toast.error('Logout failed.')
         });
     }
     const links = (

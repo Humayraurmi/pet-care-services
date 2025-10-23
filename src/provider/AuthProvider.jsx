@@ -52,6 +52,7 @@ const AuthProvider = ({ children }) => {
         loading,
         setLoading,
         googleSignIn,
+        auth,
     }
     return <AuthContext value={authData}>
         {children}

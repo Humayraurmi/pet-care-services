@@ -8,6 +8,7 @@ import SignUp from "../pages/SignUp";
 import ServiceDetails from "../pages/ServiceDetails";
 import PrivateRoute from "../provider/PrivateRoute";
 import ForgotPassword from "../pages/ForgotPassword";
+import MyProfile from "../pages/MyProfile";
 
 const router = createBrowserRouter(
     [
@@ -23,6 +24,10 @@ const router = createBrowserRouter(
                 {
                     path: '/services',
                     element: <Services></Services>
+                },
+                {
+                    path: '/profile',
+                    element: <PrivateRoute><MyProfile /></PrivateRoute>
                 }
             ]
         },
