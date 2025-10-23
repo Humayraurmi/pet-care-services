@@ -1,0 +1,23 @@
+[
+    {
+    "id": 1,
+    "title": "Check Paws Daily",
+    "details": "Road salt and ice can cause cracks and irritation. Wipe paws after every walk and apply protective balm.",
+    "icon_name": "FaLightbulb",
+    "category": "Outdoor Safety"
+  },
+  {
+    "id": 2,
+    "title": "Monitor Indoor Temperature",
+    "details": "Ensure your heating system keeps the house warm, especially for elderly or short-haired pets. Avoid cold drafts near pet beds.",
+    "icon_name": "FaLightbulb",
+    "category": "Home Comfort"
+  },
+  {
+    "id": 3,
+    "title": "Provide Warm Bedding",
+    "details": "Switch out light beds for thick, orthopedic, or heated pet beds to conserve body heat during cold nights.",
+    "icon_name": "FaLightbulb",
+    "category": "Home Comfort"
+  }
+]
