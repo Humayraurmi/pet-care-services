@@ -53,7 +53,12 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="flex items-center gap-2 justify-end w-full sm:w-auto">
-                <img src={userIcon} alt="User" className="w-8 h-8 rounded-full border border-gray-300" />
+                <img
+                    src={user ? user.photoURL : userIcon}
+                    alt="User"
+                    title={user ? user.displayName || "User" : "Guest"}
+                    className="w-8 h-8 rounded-full border border-gray-300"
+                />
                 {user ? <button onClick={handleLogout} className="btn btn-primary px-6 text-white">LogOut</button> : <Link to='/auth/login' className="btn btn-primary px-6 text-white">Login</Link>}
 
             </div>
