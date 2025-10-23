@@ -1,8 +1,10 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
+import toast from 'react-hot-toast';
 
 const Login = () => {
+    const [email, setEmail] = useState('');
     const { signIn } = use(AuthContext);
     const location = useLocation();
     const navigate = useNavigate();
@@ -19,9 +21,8 @@ const Login = () => {
             navigate(`${location.state ? location.state : '/'}`)
         })
             .catch((error) => {
-                const errorCode = error.code;
                 const errorMessage = error.message;
-                alert(errorCode,errorMessage)
+                toast.error(errorMessage);
             });
 
     }
@@ -32,10 +33,18 @@ const Login = () => {
                 <form onSubmit={handleLogin} className="card-body">
                     <fieldset className="fieldset">
                         <label className="label">Email</label>
-                        <input name='email' type="email" className="input" placeholder="Email" />
+                        <input name='email' type="email" className="input" placeholder="Email" value={email} onChange={(e)=>setEmail(e.target.value)} />
                         <label className="label">Password</label>
                         <input name='password' type="password" className="input" placeholder="Password" />
-                        <div><a className="link link-hover">Forgot password?</a></div>
+                        <div className='mt-2'>
+                            <Link 
+                                to="/auth/forgot-password" 
+                                state={{ userEmail: email }} // ✅ এখানে ইমেল ডেটা পাঠানো হচ্ছে
+                                className="link link-hover text-[#B87373] hover:text-[#a36565] font-medium"
+                            >
+                                Forgot password?
+                            </Link>
+                        </div>
                         <button type='submit' className="btn btn-neutral mt-4">Login</button>
                         <p className='font-semibold text-center pt-5'>Don't Have An Account ? <Link to='/auth/signup' className='text-secondary'>Register</Link></p>
                     </fieldset>

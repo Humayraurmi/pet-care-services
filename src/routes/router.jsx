@@ -7,6 +7,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import SignUp from "../pages/SignUp";
 import ServiceDetails from "../pages/ServiceDetails";
 import PrivateRoute from "../provider/PrivateRoute";
+import ForgotPassword from "../pages/ForgotPassword";
 
 const router = createBrowserRouter(
     [
@@ -32,6 +33,10 @@ const router = createBrowserRouter(
                 {
                     path: '/auth/login',
                     element: <Login></Login>
+                },
+                {
+                    path: '/auth/forgot-password',
+                    element: <ForgotPassword></ForgotPassword>
                 },
                 {
                     path: '/auth/signup',
