@@ -9,6 +9,7 @@ import ServiceDetails from "../pages/ServiceDetails";
 import PrivateRoute from "../provider/PrivateRoute";
 import ForgotPassword from "../pages/ForgotPassword";
 import MyProfile from "../pages/MyProfile";
+import Loading from "../pages/Loading";
 
 const router = createBrowserRouter(
     [
@@ -20,6 +21,7 @@ const router = createBrowserRouter(
                     path: "",
                     element: <Home></Home>,
                     loader: () => fetch("/petDetails.json"),
+                    hydrateFallbackElement: <Loading></Loading>
                 },
                 {
                     path: '/services',
@@ -55,6 +57,7 @@ const router = createBrowserRouter(
                 <ServiceDetails></ServiceDetails>
             </PrivateRoute>,
             loader: () => fetch("/petDetails.json"),
+            hydrateFallbackElement: <Loading></Loading>
         },
         {
             path: '/*',
