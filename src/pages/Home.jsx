@@ -50,7 +50,7 @@ const testimonials = [
         petName: "Luna the Cat",
         owner: "Amit Sen",
         rating: 5,
-        image: "https://thumbs.dreamstime.com/b/portrait-handsome-smiling-young-man-folded-arms-smiling-joyful-cheerful-men-crossed-hands-isolated-studio-shot-172869765.jpg"
+        image: "https://i.ibb.co.com/Xr1pTrMp/amit.webp"
     },
 ];
 

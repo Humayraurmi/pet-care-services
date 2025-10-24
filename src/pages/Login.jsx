@@ -17,7 +17,7 @@ const Login = () => {
         signIn(email, password)
             .then((result) => {
                 const user = result.user;
-                console.log(user);
+                // console.log(user);
                 toast.success('Login successful! Welcome back.');
                 navigate(location.state ? location.state : '/');
             })
@@ -31,7 +31,7 @@ const Login = () => {
         googleSignIn()
             .then(result => {
                 const user = result.user;
-                console.log(user);
+                // console.log(user);
                 toast.success('Google Login successful!');
                 navigate(location.state ? location.state : '/');
             })
