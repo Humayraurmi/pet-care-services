@@ -1,16 +1,28 @@
-# React + Vite
+1.WarmPaws – Pet Care in Winter
+  A cozy winter companion platform designed to help pet owners keep their furry friends warm, safe, and healthy during the cold season.
+  Users can explore local pet care services, winter clothing, grooming options, expert advice, and more — all in one friendly interface.
+  
+2.Project Purpose
+  The goal of this project is to build a responsive Single Page Application (SPA) using React (Vite) that demonstrates:
+  Firebase Authentication (Login, Register, Google Sign-In, Logout)
+  Protected Routes and Dynamic Data Display
+  JSON-based Service Rendering
+  Toast Notifications
+  Responsive Design and Smooth Animations
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+3.🔗 Live Link: 
 
-Currently, two official plugins are available:
+4.Key Features
+  Responsive Layout (Mobile, Tablet, Desktop)
+  Firebase Authentication with Email/Password + Google Login
+  Protected Routes (Service Details & My Profile)
+  JSON-based Dynamic Services Section
+  Toast Notifications for success/error messages
+  Update Profile and Forget Password (Challenge Features)
+  Deployed on Netlify/Firebase with no reload errors
+  Modern and cozy winter-themed design
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+5.NPM Packages Used
+  AOS Package
+  react-hot-toast
+  swiper
